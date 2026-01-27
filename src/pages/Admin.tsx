@@ -39,7 +39,7 @@ const Admin = () => {
   }, []);
 
   return (
-    <div ref={pageRef} className="min-h-screen bg-hero-gradient relative overflow-hidden">
+    <div ref={pageRef} className="min-h-screen bg-hero-gradient dark:bg-hero-gradient-dark relative overflow-hidden">
       {/* Background accents */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />

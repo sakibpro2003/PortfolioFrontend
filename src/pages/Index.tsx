@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-hero-gradient relative overflow-x-hidden">
+    <div className="min-h-screen bg-hero-gradient dark:bg-hero-gradient-dark relative overflow-x-hidden">
       {/* Background gradient overlay */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />

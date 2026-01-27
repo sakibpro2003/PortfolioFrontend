@@ -115,6 +115,7 @@ export default {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'hero-gradient': 'linear-gradient(135deg, hsl(220 30% 98%) 0%, hsl(220 40% 96%) 50%, hsl(240 30% 96%) 100%)',
+        'hero-gradient-dark': 'linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(223 25% 12%) 50%, hsl(240 30% 12%) 100%)',
       },
     },
   },

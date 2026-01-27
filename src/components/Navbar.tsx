@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { useTheme } from 'next-themes';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -16,6 +17,8 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -111,22 +114,35 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Admin Button */}
-          <a
-            href="/admin"
-            className="hidden md:inline-flex items-center gap-2 magnetic-btn gradient-bg px-4 py-2 rounded-lg text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-shadow hover:shadow-xl hover:shadow-primary/30"
-          >
-            Admin
-          </a>
+          <div className="flex items-center gap-3">
+            {/* Theme Toggle */}
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              className="glass-card-hover p-2.5 rounded-full text-foreground shadow-lg shadow-primary/10"
+              aria-label="Toggle theme"
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </motion.button>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </motion.button>
+            {/* Admin Button */}
+            <a
+              href="/admin"
+              className="hidden md:inline-flex items-center gap-2 magnetic-btn gradient-bg px-4 py-2 rounded-lg text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-shadow hover:shadow-xl hover:shadow-primary/30"
+            >
+              Admin
+            </a>
+
+            {/* Mobile Menu Button */}
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsOpen(!isOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </motion.button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
