@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Download, Facebook, Github, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
-import profileImage from '@/assets/profile-placeholder.jpg';
+import profileImage from '@/assets/profile-placeholder.png';
 import { ReactLogo, NextJsLogo, NodeJsLogo, ExpressLogo, MongoDBLogo, TailwindLogo } from './icons/TechLogos';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -291,7 +291,7 @@ const Hero = () => {
                 Contact Me
               </a>
               <a
-                href="/resume.pdf"
+                href="https://drive.google.com/file/d/1_s6Zp0kFN52WYaCGEMPnC6pEQQvWgqn4/view" target='_blank'
                 download
                 className="cta-button magnetic-btn glass-card-hover px-8 py-4 rounded-xl font-semibold inline-flex items-center gap-2 opacity-0"
               >

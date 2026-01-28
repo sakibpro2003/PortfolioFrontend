@@ -5,7 +5,7 @@ const ThemeProvider = ({ children, ...props }: ThemeProviderProps) => (
   <NextThemesProvider
     attribute="class"
     defaultTheme="light"
-    enableSystem
+    enableSystem={false}
     {...props}
   >
     {children}

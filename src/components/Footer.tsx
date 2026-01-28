@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Github, Linkedin, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, ArrowUp, Heart } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,6 +66,23 @@ const Footer = () => {
         }
       );
 
+      // "Made with love" pill
+      gsap.fromTo('.footer-made',
+        { opacity: 0, y: 12, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          }
+        }
+      );
+
     }, footerRef);
 
     return () => ctx.revert();
@@ -88,14 +105,28 @@ const Footer = () => {
               Sakib Prodhan
             </motion.a>
             <p className="text-sm text-muted-foreground">
-              © {currentYear} MD Sakib Prodhan. All rights reserved.
+              &copy; {currentYear} MD Sakib Prodhan. All rights reserved.
             </p>
           </div>
-
           {/* Made with love */}
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            Made by Sakib Prodhan
-          </div>
+          <motion.div
+            className="footer-made group relative flex items-center gap-2 rounded-full border border-border/60 bg-background/40 px-4 py-2 text-sm text-muted-foreground shadow-sm backdrop-blur-sm opacity-0"
+            whileHover={{ y: -2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+          >
+            <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-40 shimmer" />
+            <span className="relative h-1.5 w-1.5 rounded-full gradient-bg" />
+            <span className="relative">
+              Made by <span className="gradient-text gradient-text-animate">Sakib Prodhan</span> with
+            </span>
+            <motion.span
+              className="relative text-primary drop-shadow-sm"
+              animate={{ scale: [1, 1.25, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <Heart size={14} />
+            </motion.span>
+          </motion.div>
 
           {/* Social Links & Back to Top */}
           <div className="flex items-center gap-4">
@@ -136,3 +167,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
+

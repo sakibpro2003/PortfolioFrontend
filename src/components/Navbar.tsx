@@ -127,7 +127,7 @@ const Navbar = () => {
 
             {/* Admin Button */}
             <a
-              href="/admin"
+              href="/admin/login"
               className="hidden md:inline-flex items-center gap-2 magnetic-btn gradient-bg px-4 py-2 rounded-lg text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-shadow hover:shadow-xl hover:shadow-primary/30"
             >
               Admin

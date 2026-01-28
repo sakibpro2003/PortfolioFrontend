@@ -1,10 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { Shield, Lock, Settings } from 'lucide-react';
+import { Shield, Lock, Settings, RefreshCcw, LogOut } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { useToast } from '@/hooks/use-toast';
+import {
+  clearAdminSession,
+  getAdminAuthHeaders,
+  isAdminSessionValid,
+} from '@/lib/adminAuth';
 
 const Admin = () => {
   const pageRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [messages, setMessages] = useState<Array<{
+    id: string;
+    name: string;
+    email: string;
+    message: string;
+    createdAt: string;
+  }>>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const apiBase = import.meta.env.VITE_API_URL || '';
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -38,6 +68,70 @@ const Admin = () => {
     return () => ctx.revert();
   }, []);
 
+  const loadMessages = useCallback(async () => {
+    if (!isAdminSessionValid()) {
+      navigate('/admin/login');
+      return;
+    }
+
+    setIsLoading(true);
+    setErrorMessage('');
+
+    try {
+      const response = await fetch(`${apiBase}/api/admin/messages?limit=200`, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...getAdminAuthHeaders(),
+        },
+      });
+
+      if (response.status === 401) {
+        clearAdminSession();
+        navigate('/admin/login');
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error('Failed to load messages.');
+      }
+
+      const payload = await response.json();
+      setMessages(Array.isArray(payload.messages) ? payload.messages : []);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unable to load messages.';
+      setErrorMessage(message);
+      toast({
+        title: 'Error',
+        description: message,
+        variant: 'destructive',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }, [apiBase, navigate, toast, isAdminSessionValid]);
+
+  useEffect(() => {
+    if (!isAdminSessionValid()) {
+      navigate('/admin/login');
+      return;
+    }
+    loadMessages();
+  }, [isAdminSessionValid, loadMessages, navigate]);
+
+  const handleLogout = async () => {
+    try {
+      await fetch(`${apiBase}/api/admin/logout`, {
+        method: 'POST',
+        headers: getAdminAuthHeaders(),
+      });
+    } catch (error) {
+      // Ignore logout failure; clear session locally.
+    } finally {
+      clearAdminSession();
+      navigate('/admin/login');
+    }
+  };
+
   return (
     <div ref={pageRef} className="min-h-screen bg-hero-gradient dark:bg-hero-gradient-dark relative overflow-hidden">
       {/* Background accents */}
@@ -63,20 +157,27 @@ const Admin = () => {
                 <Shield size={24} className="text-primary-foreground" />
               </div>
               <div className="flex-1">
-                <h2 className="text-xl font-semibold mb-2">Admin Only Page</h2>
+                <h2 className="text-xl font-semibold mb-2">Admin Dashboard</h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  This area is reserved for authorized access. Add your admin tools, analytics,
-                  and content management here.
+                  Review recent contact messages and manage admin access.
                 </p>
               </div>
-              <motion.a
-                href="/"
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="gradient-bg px-5 py-3 rounded-xl text-primary-foreground font-semibold shadow-lg shadow-primary/25 inline-flex items-center gap-2"
-              >
-                Back to Home
-              </motion.a>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="border-border/60"
+                  onClick={loadMessages}
+                  disabled={isLoading}
+                >
+                  <RefreshCcw size={14} />
+                  {isLoading ? 'Refreshing...' : 'Refresh'}
+                </Button>
+                <Button type="button" variant="outline" onClick={handleLogout}>
+                  <LogOut size={14} />
+                  Logout
+                </Button>
+              </div>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -93,6 +194,62 @@ const Admin = () => {
                   {item.label}
                 </div>
               ))}
+            </div>
+
+            <div className="mt-8 glass-card p-4 md:p-6 rounded-2xl">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-semibold">Recent Messages</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {messages.length} message{messages.length === 1 ? '' : 's'} loaded
+                  </p>
+                </div>
+                <motion.a
+                  href="/"
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Back to Home
+                </motion.a>
+              </div>
+
+              {errorMessage ? (
+                <div className="text-sm text-destructive">{errorMessage}</div>
+              ) : null}
+
+              <div className="mt-4">
+                {isLoading ? (
+                  <div className="text-sm text-muted-foreground">Loading messages...</div>
+                ) : messages.length === 0 ? (
+                  <div className="text-sm text-muted-foreground">No messages yet.</div>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="min-w-[140px]">Name</TableHead>
+                        <TableHead className="min-w-[180px]">Email</TableHead>
+                        <TableHead>Message</TableHead>
+                        <TableHead className="min-w-[160px]">Received</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {messages.map((message) => (
+                        <TableRow key={message.id}>
+                          <TableCell className="font-medium">{message.name}</TableCell>
+                          <TableCell>{message.email}</TableCell>
+                          <TableCell className="max-w-[360px] text-muted-foreground">
+                            {message.message}
+                          </TableCell>
+                          <TableCell className="text-muted-foreground">
+                            {new Date(message.createdAt).toLocaleString()}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                )}
+              </div>
             </div>
           </div>
         </div>
