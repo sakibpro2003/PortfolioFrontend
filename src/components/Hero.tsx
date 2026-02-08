@@ -259,7 +259,7 @@ const Hero = () => {
               <br />
               <span className="title-word gradient-word inline-block gradient-text">Full-Stack</span>
               <br />
-              <span className="title-word inline-block">Developer</span>
+              <span className="title-word inline-block">Software Developer</span>
             </h1>
 
             <p
@@ -349,7 +349,7 @@ const Hero = () => {
                 <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden gradient-border">
                   <img
                     src={profileImage}
-                    alt="MD Sakib Prodhan - Full-Stack Developer"
+                    alt="MD Sakib Prodhan - Full-Stack Software Engineer"
                     className="w-full h-full object-cover"
                   />
                 </div>

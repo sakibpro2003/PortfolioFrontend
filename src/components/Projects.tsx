@@ -6,14 +6,25 @@ import { ExternalLink, Github, ArrowRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  githubFrontend: string;
+  githubBackend: string;
+  live: string;
+};
+
+const projects: Project[] = [
   {
     title: 'E-Commerce Platform',
     description:
       'A full-stack e-commerce solution with real-time inventory, payment processing, and admin dashboard.',
     image: 'https://images.unsplash.com/photo-1661956602116-aa6865609028?w=600&h=400&fit=crop',
     tags: ['Next.js', 'Node.js', 'MongoDB', 'Stripe'],
-    github: '#',
+    githubFrontend: '#',
+    githubBackend: '#',
     live: '#',
   },
   {
@@ -22,7 +33,8 @@ const projects = [
       'Collaborative project management tool with real-time updates, task tracking, and team features.',
     image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop',
     tags: ['React', 'Express.js', 'PostgreSQL', 'Socket.io'],
-    github: '#',
+    githubFrontend: '#',
+    githubBackend: '#',
     live: '#',
   },
   {
@@ -31,7 +43,8 @@ const projects = [
       'AI-powered content creation platform with natural language processing and smart templates.',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop',
     tags: ['Next.js', 'OpenAI', 'Tailwind', 'Prisma'],
-    github: '#',
+    githubFrontend: '#',
+    githubBackend: '#',
     live: '#',
   },
   {
@@ -40,7 +53,8 @@ const projects = [
       'Real-time analytics dashboard with interactive charts, custom reports, and data visualization.',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
     tags: ['React', 'D3.js', 'Node.js', 'Redis'],
-    github: '#',
+    githubFrontend: '#',
+    githubBackend: '#',
     live: '#',
   },
 ];
@@ -243,22 +257,48 @@ const Projects = () => {
                 {/* Overlay buttons */}
                 <div className="project-overlay absolute top-4 right-4 flex gap-2 opacity-0">
                   <motion.a
-                    href={project.github}
+                    href={project.githubFrontend}
+                    target="_blank"
+                    rel="noreferrer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    className="glass-card p-2 rounded-lg backdrop-blur-xl"
-                    aria-label="View GitHub"
+                    className="glass-card p-2 rounded-lg backdrop-blur-xl flex flex-col items-center gap-1"
+                    aria-label="View frontend GitHub"
+                    title="Frontend repo"
                   >
                     <Github size={18} />
+                    <span className="text-[10px] font-semibold text-muted-foreground leading-none">
+                      Frontend
+                    </span>
+                  </motion.a>
+                  <motion.a
+                    href={project.githubBackend}
+                    target="_blank"
+                    rel="noreferrer"
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="glass-card p-2 rounded-lg backdrop-blur-xl flex flex-col items-center gap-1"
+                    aria-label="View backend GitHub"
+                    title="Backend repo"
+                  >
+                    <Github size={18} />
+                    <span className="text-[10px] font-semibold text-muted-foreground leading-none">
+                      Backend
+                    </span>
                   </motion.a>
                   <motion.a
                     href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    className="glass-card p-2 rounded-lg backdrop-blur-xl"
+                    className="glass-card p-2 rounded-lg backdrop-blur-xl flex flex-col items-center gap-1"
                     aria-label="View Live"
                   >
                     <ExternalLink size={18} />
+                    <span className="text-[10px] font-semibold text-muted-foreground leading-none">
+                      Live Link
+                    </span>
                   </motion.a>
                 </div>
               </div>
@@ -284,13 +324,41 @@ const Projects = () => {
                   ))}
                 </div>
 
-                {/* View Project Link */}
-                <a
-                  href={project.live}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
-                >
-                  View Project <ArrowRight size={16} />
-                </a>
+                {/* Links */}
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <a
+                      href={project.githubFrontend}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                      aria-label="View frontend GitHub repository"
+                    >
+                      <Github size={16} />
+                      Frontend
+                    </a>
+                    <a
+                      href={project.githubBackend}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                      aria-label="View backend GitHub repository"
+                    >
+                      <Github size={16} />
+                      Backend
+                    </a>
+                  </div>
+
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all whitespace-nowrap"
+                    aria-label="View live project"
+                  >
+                    Live <ArrowRight size={16} />
+                  </a>
+                </div>
               </div>
             </div>
           ))}
